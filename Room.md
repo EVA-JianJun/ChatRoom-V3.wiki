@@ -110,4 +110,8 @@ eg: server_user_list = ["Foo"]
 ### safe_path_list
 安全文件目录列表, 文件传输功能若设置了该变量, 那么所有允许传输的文件必须在安装文件目录下, 如果传输了非法的文件, 会报一个警告异常!
 
+## 注意
+
+`Room` 应该搭建在所有 `User` 都能访问的机器上，然后 `User` 根据自身的情况设置好参数，以后无论程序重启、离线、上线导致该 `User` 断开连接，其他 `User` 都会自动处理，在该 `User` 重新连接到集群中时，`Room` 会重新调度连接该 `User`.
+
   [1]: https://raw.githubusercontent.com/EVA-JianJun/GitPigBed/master/blog_files/img/room_app_main.png
