@@ -1,3 +1,9 @@
+## Room Gui
+
+安装完毕直接命令行输入 `room` 打开 Room Gui 界面, 然后参考下面的参数说明设置 Room Gui, Gui界面主要多了日志监控和邮件通知等功能.
+
+![main][1]
+
 ## 创建 Room
 
 `Room` 是 `ChatRoom` 的核心，所有的 `User` 的连接行为都是由 `Room` 来进行调度，可以把 `Room` 理解为一个小型的服务端，所有的 `User` 都会与 `Room` 连接.
@@ -13,7 +19,7 @@
 
 **默认 `Room` 建立在本机，不设置密码，不对用户有任何限制.**
 
-### Room 文档
+## Room 文档
     """
     文档:
         创建一个聊天室
@@ -44,3 +50,59 @@
         safe_path_list : list(default [])
             安全文件夹, 文件操作只能在这个列表中的文件中操作
     """
+
+### ip
+服务ip, 默认尝试获取本机本地ip, 多网卡下可能和预期不同, 需要手动填写指定.
+
+### port
+服务端口, 默认2428.
+
+### log
+日志等级, 默认 "INFO":
+- None: 除了错误什么都不显示
+- "INFO": 显示基本连接信息
+- "DEBUG": 显示所有信息
+
+### user_napw_info
+用户密码哈希信息, 默认为空不限制, 采用 `bcrypt` 算法生成的用户密码信息, 设定这个值保证用户不会被冒充
+
+    from ChatRoom import hash_encryption
+
+    # 使用 hash_encryption 函数生成用户密钥HASH字典, 传入明文, 返回HASH密文
+    user_napw_info = hash_encryption(
+        {
+            # 用户名 用户密码
+            'Foo' : "123456",
+            'Bar' : "abcdef",
+        }
+    )
+
+    """
+    # 得到UNI字典
+    >> user_napw_info
+    {
+        'Foo': b'$2b$10$qud3RGagUY0/DaQnGTw2uOz1X.TlpSF9sDhQFnQvAFuIfTLvk/UlC',
+        'Bar': b'$2b$10$rLdCMR7BJmuIczmNHjD2weTn4Mqt7vrvPqrqdTAQamow4OzvnqPji'
+    }
+    """
+这样, 只有Foo用户知道他的密码为 "123456", 那么其他用户是无法冒充Foo用户的.
+
+### blacklist
+ip 黑名单列表, 默认为空, 在这个列表中的ip会被聊天室集群拉黑
+
+### encryption
+是否加密传输, 默认开启加密, 不开启加密略微提升传输效率, 主要是 AES 加密的损耗
+
+### server_user_list
+服务端用户名称列表, 默认为空不开启功能
+
+集群的默认连接方式是多对多的连接, 就是每个 `User` 都会连接其他能连接上的 `User`.
+
+如果设置了该变量后, 那么该列表外用户会连接该列表内用户, 该列表内用户会互相连接.
+
+eg: server_user_list = ["Foo"]
+
+### safe_path_list
+安全文件目录列表, 文件传输功能若设置了该变量, 那么所有允许传输的文件必须在安装文件目录下, 如果传输了非法的文件, 会报一个警告异常!
+
+  [1]: https://raw.githubusercontent.com/EVA-JianJun/GitPigBed/master/blog_files/img/room_app_main.png
