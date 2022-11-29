@@ -59,6 +59,9 @@
 ### port
 服务端口, 默认2428.
 
+### password
+Room 密码, 默认 "Passable".
+
 ### log
 日志等级, 默认 "INFO":
 - None: 除了错误什么都不显示
