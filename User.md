@@ -111,3 +111,12 @@ User 服务端口, 默认系统随机分配.
 
 ### log_config_file
 日志配置文件路径, 默认为当前目录下 `LOG_CONFIG.py`.
+
+## 注意
+需要注意的有 `public_ip`、`server_port`、`lan_id` 三个参数
+
+* 具有公网IP的机器才需要设置 `public_ip`
+* 有些机器的环境有安全组或防火墙什么的，需要放通相应的端口，所以此类机器需要指定 `server_port`
+* 在同一局域网内的用户指定为相同的 `lan_id` ，好让他们互相使用局域网直接互相连接
+
+新建 `User` 会默认新建 `LOG_CONFIG.py` 日志文件.
