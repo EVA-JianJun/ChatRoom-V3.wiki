@@ -1,4 +1,4 @@
-## 创建 User
+# 创建 User
 
     from ChatRoom import User
 
@@ -6,7 +6,7 @@
             user_name="Foo",
     )
 
-## User 文档
+## User 参数文档
 
 `User` 的配置会稍微复杂点，毕竟 `User` 需要告诉 `Room` 自身的一些信息，而这些信息需要开发者按需提供.
 
@@ -112,7 +112,7 @@ User 服务端口, 默认系统随机分配.
 ### log_config_file
 日志配置文件路径, 默认为当前目录下 `LOG_CONFIG.py`.
 
-## 注意
+# 注意
 需要注意的有 `public_ip`、`server_port`、`lan_id` 三个参数
 
 * 具有公网IP的机器才需要设置 `public_ip`
