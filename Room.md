@@ -8,20 +8,20 @@
 
 推荐使用上面的 `Room Gui`, 这里介绍手动运行 `Room`:
 
-`Room` 是 `ChatRoom` 的核心，所有的 `User` 的连接行为都是由 `Room` 来进行调度，可以把 `Room` 理解为一个小型的服务端，所有的 `User` 都会与 `Room` 连接.
+Room 是 ChatRoom 的连接调度器和监控器，所有的 User 的连接行为都是由 Room 来进行调度，所有的 User 都会与 Room 连接.
 
-当 `User` 与 `Room` 断开连接后，其他 `User` 的连接不受影响，等待 `Room` 恢复后，所有的 `User` 会与 `Room` 再次建立连接.
+当 User 与 Room 断开连接后，与其他 User 的连接不受影响，等待 Room 恢复后，所有的 User 会与 Room 再次建立连接.
 
 在开始运行集群前，需要先把 `Room` 运行起来！
 
     from ChatRoom import Room
 
-    # 创建room
+    # 创建 room
     room = ChatRoom.Room()
 
-新建 `Room` 会新建 `.Room` 文件夹.
+创建 `Room` 会在当前文件夹新建 `.Room` 文件夹.
 
-**默认 `Room` 建立在本机，不设置密码，不对用户有任何限制.**
+**默认创建 `Room` 建立在本机，不设置密码，不对用户有任何限制.**
 
 ## Room 参数文档
     """
@@ -58,17 +58,25 @@
 ### ip
 服务ip, 默认尝试获取本机本地ip, 多网卡下可能和预期不同, 需要手动填写指定.
 
+    ip = "192.168.xxx.xxx"
+
 ### port
 服务端口, 默认2428.
 
+    port = 2428
+
 ### password
 Room 密码, 默认 "Passable".
+
+    password = "Passable"
 
 ### log
 日志等级, 默认 "INFO":
 - None: 除了错误什么都不显示
 - "INFO": 显示基本连接信息
 - "DEBUG": 显示所有信息
+
+    log = "INFO"
 
 ### user_napw_info
 用户密码哈希信息, 默认为空不限制, 采用 `bcrypt` 算法生成的用户密码信息, 设定这个值保证用户不会被冒充
@@ -97,8 +105,12 @@ Room 密码, 默认 "Passable".
 ### blacklist
 ip 黑名单列表, 默认为空, 在这个列表中的ip会被聊天室集群拉黑
 
+    blacklist = ["192.168.0.100", "192.168.0.110"]
+
 ### encryption
 是否加密传输, 默认开启加密, 不开启加密略微提升传输效率, 主要是 AES 加密的损耗
+
+    encryption = True
 
 ### server_user_list
 服务端用户名称列表, 默认为空不开启功能
@@ -107,10 +119,14 @@ ip 黑名单列表, 默认为空, 在这个列表中的ip会被聊天室集群�
 
 如果设置了该变量后, 那么该列表外用户会连接该列表内用户, 该列表内用户会互相连接.
 
-eg: server_user_list = ["Foo"]
+    # 如集群有5用户 U1, U2, U3, U4, U5, 设置如下
+    server_user_list = ["U1", "U2"]
+    # 那么 U1 和 U2 会互相连接, U3, U4, U5 会连接 U1 和 U2, U3, U4, U5 不会互相连接
 
 ### safe_path_list
 安全文件目录列表, 文件传输功能若设置了该变量, 那么所有允许传输的文件必须在安装文件目录下, 如果传输了非法的文件, 会报一个警告异常!
+
+    safe_path_list = ["G:/abc/"]
 
 # 注意
 
