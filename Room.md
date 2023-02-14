@@ -51,7 +51,7 @@ Room 是 ChatRoom 的连接调度器和监控器，所有的 User 的连接行�
         server_user_list(SUL) : list (Default: [])
             服务端用户列表, 默认为空不开启功能, 设置该变量后
             该变量列表之外的用户将不在互相连接, 所有用户都会连接该变量内设置的用户
-        safe_path_list : list(default [])
+        safe_path_list : list(default ["DEFAULT_SAFE_PATH"])
             安全文件夹, 文件操作只能在这个列表中的文件中操作
     """
 
