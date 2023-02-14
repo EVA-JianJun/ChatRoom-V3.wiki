@@ -51,7 +51,7 @@
             用户白名单 : 如果设置白名单,只有白名单内的用户可以连接
         black_list : list (Default: [])
             用户黑名单 : 如果设置黑名单,黑名单内的用户不可连接
-        safe_path_list : list (default [])
+        safe_path_list : list(default [".user_name/DEFAULT_SAFE_PATH"])
             安全文件夹, 文件操作只能在这个列表中的文件目录中操作
         log_config_file : str (Default: "LOG_CONFIG.py")
             日志配置文件路径 : 配置当前user的日志信息
