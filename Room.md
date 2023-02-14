@@ -17,7 +17,7 @@ Room 是 ChatRoom 的连接调度器和监控器，所有的 User 的连接行�
     from ChatRoom import Room
 
     # 创建 room
-    room = ChatRoom.Room()
+    room = Room()
 
 创建 `Room` 会在当前文件夹新建 `.Room` 文件夹.
 
