@@ -6,11 +6,11 @@
     <img src="https://raw.githubusercontent.com/EVA-JianJun/GitPigBed/master/blog_files/img/PixPin_2024-02-02_10-28-39.png" width="100%" height="100%" >
 </div>
 <p align="center"><font size=2>Room Gui</font></p>
-<div align=left>
+<div align=center>
     <img src="https://raw.githubusercontent.com/EVA-JianJun/GitPigBed/master/blog_files/img/PixPin_2024-02-02_10-30-13.png" >
 </div>
 <p align="center"><font size=2>邮件配置</font></p>
-<div align=left>
+<div align=center>
     <img src="https://raw.githubusercontent.com/EVA-JianJun/GitPigBed/master/blog_files/img/PixPin_2024-02-02_10-30-27.png" >
 </div>
 <p align="center"><font size=2>设置</font></p>
