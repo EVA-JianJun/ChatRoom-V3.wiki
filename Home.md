@@ -14,7 +14,7 @@
     <img src="https://raw.githubusercontent.com/EVA-JianJun/GitPigBed/master/blog_files/img/PixPin_2024-02-02_10-30-27.png" >
 </div>
 <p align="center"><font size=2>设置</font></p>
-<div align=left>
+<div align=center>
     <img src="https://raw.githubusercontent.com/EVA-JianJun/GitPigBed/master/blog_files/img/PixPin_2024-02-02_10-32-13.png" >
     <img src="https://raw.githubusercontent.com/EVA-JianJun/GitPigBed/master/blog_files/img/PixPin_2024-02-02_10-31-30.png" >
 </div>
