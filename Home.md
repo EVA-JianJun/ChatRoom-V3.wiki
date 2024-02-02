@@ -5,16 +5,20 @@
 <div align=center>
     <img src="https://raw.githubusercontent.com/EVA-JianJun/GitPigBed/master/blog_files/img/PixPin_2024-02-02_10-28-39.png" width="100%" height="100%" >
 </div>
-<p align="center"><font size=2>Room Gui 界面</font></p>
+<p align="center"><font size=2>Room Gui</font></p>
 <div align=left>
     <img src="https://raw.githubusercontent.com/EVA-JianJun/GitPigBed/master/blog_files/img/PixPin_2024-02-02_10-30-13.png" >
 </div>
-<p align="center"><font size=2>邮件配置界面</font></p>
+<p align="center"><font size=2>邮件配置</font></p>
 <div align=left>
     <img src="https://raw.githubusercontent.com/EVA-JianJun/GitPigBed/master/blog_files/img/PixPin_2024-02-02_10-30-27.png" >
-    <img src="https://raw.githubusercontent.com/EVA-JianJun/GitPigBed/master/blog_files/img/PixPin_2024-02-02_10-32-13.png" >
 </div>
-<p align="center"><font size=2>设置和错误通知界面</font></p>
+<p align="center"><font size=2>设置</font></p>
+<div align=left>
+    <img src="https://raw.githubusercontent.com/EVA-JianJun/GitPigBed/master/blog_files/img/PixPin_2024-02-02_10-32-13.png" >
+    <img src="https://raw.githubusercontent.com/EVA-JianJun/GitPigBed/master/blog_files/img/PixPin_2024-02-02_10-31-30.png" >
+</div>
+<p align="center"><font size=2>错误通知</font></p>
 
 ## 安装
 
